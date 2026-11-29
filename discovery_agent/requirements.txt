@@ -1,0 +1,5 @@
+aiokafka
+kafka-python
+cramjam
+requests
+openai

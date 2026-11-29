@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+kafka-python
+google-generativeai
+openai
+python-dotenv
+aiokafka
+requests

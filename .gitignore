@@ -1,0 +1,13 @@
+# Secrets
+.env
+**/.env
+
+# Python / tooling caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/
+
+# Runtime state written by the Orchestrator API (recreated on start)
+persistence/*.json

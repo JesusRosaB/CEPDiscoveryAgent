@@ -1,0 +1,8 @@
+{$DOMAIN} {
+    # The Orchestrator API has no authentication of its own (it can approve and deploy rules),
+    # so everything is behind basic auth.
+    basic_auth {
+        {$BASIC_AUTH_USER} {$BASIC_AUTH_HASH}
+    }
+    reverse_proxy frontend:80
+}

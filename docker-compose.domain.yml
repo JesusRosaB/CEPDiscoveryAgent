@@ -1,0 +1,30 @@
+# Optional overlay: publish the UI under your own domain with automatic HTTPS (Caddy)
+# and HTTP basic auth in front of the whole tool.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.domain.yml up -d --build
+#
+# Needs DOMAIN, BASIC_AUTH_USER and BASIC_AUTH_HASH in .env (see README, "Use your own domain").
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [frontend]
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      BASIC_AUTH_USER: ${BASIC_AUTH_USER:?set BASIC_AUTH_USER in .env}
+      BASIC_AUTH_HASH: ${BASIC_AUTH_HASH:?set BASIC_AUTH_HASH in .env}
+    volumes:
+      - ./deploy:/etc/caddy:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  # The overlay's Caddy is the only public entry point; the nginx front end stays internal.
+  frontend:
+    ports: !override []
+
+volumes:
+  caddy_data:
+  caddy_config:

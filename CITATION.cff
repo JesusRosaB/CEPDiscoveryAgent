@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "CEPDiscoveryAgent"
+type: software
+authors:
+  - family-names: Rosa-Bilbao
+    given-names: Jesús
+    email: jesus.rosa@uca.es
+    orcid: "https://orcid.org/0000-0002-4378-5229"
+    affiliation: "UCASE Software Engineering Research Group, University of Cadiz"
+license: MIT
+references:
+  - type: dataset
+    title: "Discovery Agent: replication package (code, data and results)"
+    version: "1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.23989909"
+    authors:
+      - family-names: Rosa-Bilbao
+        given-names: Jesús
+    publisher:
+      name: Zenodo
+repository-code: "https://github.com/JesusRosaB/CEPDiscoveryAgent"
+preferred-citation:
+  type: article
+  title: "Discovery Agent: A Lightweight, LLM-Assisted Human-in-the-Loop Pipeline for Anomaly-Triggered Rule Suggestion in Edge-Deployed Complex Event Processing"
+  authors:
+    - family-names: Rosa-Bilbao
+      given-names: Jesús
+      orcid: "https://orcid.org/0000-0002-4378-5229"
+  journal: "Ad Hoc Networks"
+  year: 2026
